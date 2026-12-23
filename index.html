@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>PJOK Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img data-logo alt="" hidden><b data-nama>Memuat…</b></div>
+    <button id="btnMasuk" class="btn">Login</button>
+    <button id="btnKeluar" class="btn" hidden>Keluar</button>
+  </header>
+
+  <main id="publik">
+    <div class="hero"><small>Pendidikan Jasmani Kelas 1–6</small><h1>Belajar Olahraga &amp; Kesehatan <span>Jadi Seru</span></h1><p>Akses materi PJOK tanpa perlu login.</p><p data-sekolah></p></div>
+    <div class="grid fitur"><div class="card"><b>Materi Lengkap</b><br>Teks, gambar, dan video praktik.</div><div class="card"><b>Tanpa Login Siswa</b><br>Langsung pilih kelas.</div><div class="card"><b>Mudah di HP</b><br>Belajar di mana saja.</div></div>
+    <div id="pills"></div>
+    <div class="dua-kolom"><div class="card" id="topik"></div><article class="card" id="baca"></article></div>
+  </main>
+
+  <main id="login" hidden>
+    <div class="card sempit">
+      <h2>Login Admin / Guru</h2>
+      <label>Username<input id="user" autocomplete="username"></label>
+      <label>Sandi<input id="pass" type="password" autocomplete="current-password"></label>
+      <button id="btnLogin" class="btn">Masuk</button>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <nav>
+      <button data-hal="dashboard">Dashboard</button>
+      <button data-hal="materi">Kelola Materi</button>
+      <button data-hal="siswa">Data Siswa</button>
+      <button data-hal="hadir">Daftar Hadir</button>
+      <button data-hal="nilai">Daftar Nilai</button>
+      <button data-hal="pengaturan" data-admin>Pengaturan</button>
+      <button data-hal="akun">Akun</button>
+    </nav>
+    <main>
+      <section id="dashboard"><h2 id="halo"></h2><div class="grid stat"><div class="card">Jumlah Siswa<strong id="nSiswa">–</strong></div><div class="card">Materi Terbit<strong id="nMateri">–</strong></div><div class="card">Kehadiran<strong id="nHadir">–</strong></div></div></section>
+      <section id="siswa" hidden>
+        <div class="card"><h3>Input Manual</h3><div class="grid"><label>NIS<input id="s_nis"></label><label>NISN<input id="s_nisn"></label><label>Nama lengkap<input id="s_nama"></label><label>Kelas (contoh 4A)<input id="s_kelas"></label><label>L/P<select id="s_jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label></div><button id="tambahSiswa" class="btn">Tambah Siswa</button></div>
+        <div class="card"><h3>Import dari Excel</h3><p>Judul kolom di baris pertama: NIS, NISN, Nama, L/P, Kelas.</p><button id="templat" class="btn dua">Unduh Templat</button><label>Kelas untuk berkas ini (hanya jika tidak ada kolom Kelas)<input id="kelasImpor" placeholder="4A"></label><label>Pilih berkas (.xlsx, .xls, .csv)<input id="fileSiswa" type="file" accept=".xlsx,.xls,.csv"></label><p id="pratinjau" role="status"></p><button id="impor" class="btn" disabled>Import</button></div>
+        <div id="kelasSiswa" class="pills"></div>
+        <div class="card geser"><input id="cari" placeholder="Cari nama, NISN, atau kelas" aria-label="Cari siswa"><table><thead><tr><th>NISN</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="tabelSiswa"></tbody></table></div>
+      </section>
+      <section id="hadir" hidden>
+        <div class="card"><h3>Rekap Daftar Hadir</h3><label>Semester<select id="periodeHadir"></select></label><button id="hadir_xlsx" class="btn dua">Unduh Excel</button> <button id="hadir_pdf" class="btn dua">Unduh PDF</button><p>Kelas mengikuti pilihan di atas. Simpan dulu sebelum mengunduh.</p></div>
+        <div class="card grid"><label>Kelas<select id="rombel"></select></label><label>Tanggal<input id="tgl" type="date"></label><button id="semua" class="btn dua">Hadir Semua</button></div>
+        <div id="daftarHadir"></div><button id="simpanHadir" class="btn simpan">Simpan</button>
+      </section>
+
+      <section id="materi" hidden>
+        <div class="dua-kolom">
+          <div class="card"><button id="m_baru" class="btn">+ Materi baru</button><div id="daftarMateri"></div></div>
+          <div class="card">
+            <input id="m_id" type="hidden">
+            <label>Kelas<select id="m_kelas"><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select></label>
+            <label>Topik<input id="m_topik"></label>
+            <label>Judul sub-materi<input id="m_judul"></label>
+            <label>Isi<textarea id="m_isi" rows="8"></textarea></label>
+            <label>Gambar<input id="m_file" type="file" accept="image/*"></label>
+            <label>Tautan video (YouTube/Drive)<input id="m_video_url" type="url"></label>
+            <p>Status berlaku untuk seluruh topik.</p>
+            <button id="m_Draf" class="btn dua">Simpan Draf</button>
+            <button id="m_Terbit" class="btn">Terbitkan</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="nilai" hidden>
+        <div class="card grid"><label>Kelas<select id="rombelNilai"></select></label><label>Semester<select id="periode"></select></label><label>Tanggal pertemuan<input id="tglNilai" type="date"></label><button id="tambahPert" class="btn dua">+ Pertemuan</button></div>
+        <div class="card geser"><table id="tabelNilai"></table></div>
+        <button id="simpanNilai" class="btn">Simpan</button> <button id="unduh_xlsx" class="btn dua">Unduh Excel</button> <button id="unduh_pdf" class="btn dua">Unduh PDF</button>
+      </section>
+
+      <section id="pengaturan" hidden>
+        <div class="card">
+          <h2>Identitas Aplikasi</h2>
+          <label>Nama aplikasi<input id="nama_app"></label>
+          <label>Logo<input id="fileLogo" type="file" accept="image/*"></label>
+          <img id="thumb" class="thumb" alt="Pratinjau logo" hidden>
+          <label class="cek"><input id="hapusLogo" type="checkbox"> Hapus logo</label>
+          <h3>Warna</h3>
+          <div class="grid" id="warna"></div>
+          <h3>KOP Sekolah dan Tanda Tangan</h3>
+          <div class="grid" id="kop"></div>
+          <label>Gambar KOP sekolah (memanjang)<input id="fileKop" type="file" accept="image/*"></label>
+          <p id="statusKop"></p><img id="thumbKop" alt="Pratinjau KOP" style="max-width:100%" hidden>
+          <label class="cek"><input id="hapusKop" type="checkbox"> Hapus KOP</label>
+          <button id="btnSimpan" class="btn">Simpan</button>
+          <button id="btnBawaan" class="btn dua">Warna bawaan</button>
+        </div>
+      <div id="statis" class="kartuStatis">
+<div class="card"><h3>Semester</h3>
+  <label>Semester aktif (tampil di pojok kanan atas)<select id="t_aktif"></select></label><button id="t_pakai" class="btn">Pakai semester ini</button>
+  <div class="grid" style="margin-top:12px"><label>Semester baru<select id="t_jenis"><option>Ganjil</option><option>Genap</option></select></label><label>Tahun ajaran<input id="t_tahun" placeholder="2027/2028"></label></div>
+  <button id="t_tambah" class="btn dua">Tambah semester</button></div>
+<div class="card"><h3>Backup dan Restore</h3>
+  <label>Cakupan backup<select id="t_cakupan"></select></label><button id="t_unduh" class="btn">Unduh backup</button>
+  <label style="margin-top:12px">Pulihkan dari berkas backup (.json)<input id="t_file" type="file" accept=".json"></label><button id="t_pulih" class="btn dua">Restore</button>
+  <p id="t_info" role="status">Akun pengguna dan file gambar di Drive tidak ikut dibackup.</p></div>
+</div>
+      <div class="card" id="kopCetak"><h3>KOP Cetakan Daftar Hadir dan Daftar Nilai</h3>
+  <label>Baris 1 Daftar Hadir<input id="c_judul_absen"></label>
+  <label>Baris 1 Daftar Nilai<input id="c_judul_nilai"></label>
+  <label>Baris 2 (nama sekolah)<input id="c_nama_sekolah"></label>
+  <label>Baris 3 ({semester} dan {tahun} terisi otomatis)<input id="c_kop_baris3"></label>
+  <button id="c_simpan" class="btn">Simpan KOP Cetakan</button></div>
+      </section>
+
+      <section id="akun" hidden>
+        <div class="card sempit">
+          <h2>Ganti Sandi</h2>
+          <label>Sandi lama<input id="lama" type="password"></label>
+          <label>Sandi baru (min. 8)<input id="baru" type="password"></label>
+          <button id="btnSandi" class="btn">Ganti sandi</button>
+        </div>
+        <div class="card sempit" data-admin>
+          <h2>Tambah Pengguna</h2>
+          <label>Nama<input id="uNama"></label>
+          <label>Username<input id="uUser"></label>
+          <label>Sandi (min. 8)<input id="uSandi" type="password" autocomplete="new-password"></label>
+          <label>Peran<select id="uPeran"><option>Guru</option><option>Admin</option></select></label>
+          <button id="btnUser" class="btn">Tambah</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/materi.js"></script>
+<script src="js/siswa.js"></script>
+<script src="js/nilai.js"></script>
+<script src="js/tambahan.js"></script>
+</body>
+</html>
